@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FantasiaMC website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+<style>
+/* VOICE verzorgd en warm, zoals de site van een echt pretpark
+   IDEA de website van een groot sprookjespark: crème papier, dieprood, bruine inkt, rustige kaarten
+   PICTURE een brede openingsband in dieprood met het FMC-logo, met plek voor een screenshot zodra die er is
+   COLOUR crème grond, dieprood voor knoppen en koppen, donkerbruin voor tekst, zandkleur voor lijnen
+   TYPE Libre Baskerville voor koppen + Nunito Sans voor tekst
+   LAYOUT laptop: topbalk, menu met knop, band, speel-mee-blok over de band heen, kaarten in drie kolommen; telefoon: menu achter knop, alles gestapeld */
+:root{color-scheme:light;--red:#b71234;--red2:#9b0f2c;--brown:#4d3928;--cream:#f8f3e9;--sand:#ede5d5;--line:#d3bf96;--white:#fffdf8;--muted:#6f5a47}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px}
+body{margin:0;background:var(--cream);color:var(--brown);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+a:hover{color:var(--red2)}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px)}
+h2{font-size:clamp(28px,3.2vw,38px);color:var(--red2)}
+h3{font-size:22px;color:var(--red2)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(48px,6vw,88px)}
+.sand{background:var(--sand)}
+.lead{max-width:64ch;margin-top:12px;font-size:18px;color:var(--muted)}
+.top{background:var(--red2);color:#fbe9ec;font-size:14px}
+.top .wrap{display:flex;gap:8px 22px;justify-content:flex-end;flex-wrap:wrap;padding-block:6px}
+.top a{color:#fff;text-decoration:none;font-weight:700}
+.top a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:30;background:var(--white);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(77,57,40,.06)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--red2);font:700 22px "Libre Baskerville",serif;min-height:56px}
+.brand svg{width:52px;height:52px;flex:none}
+.menu{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.menu a{color:var(--brown);text-decoration:none;font-weight:700;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:5px}
+.menu a:hover{background:var(--sand);color:var(--red2)}
+.menu a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:5px;border:1px solid var(--line);background:var(--white);color:var(--brown);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 16px "Nunito Sans",sans-serif;min-height:48px;padding:12px 22px;border-radius:5px;border:2px solid var(--red);background:var(--red);color:#fff;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--red2);border-color:var(--red2);color:#fff}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:var(--red);color:#fff}
+.btn.light{background:#fff;border-color:#fff;color:var(--red2)}
+.btn.light:hover{background:var(--sand);border-color:var(--sand);color:var(--red2)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.page{display:none}
+.page.on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{background:linear-gradient(115deg,#7a0b22 0%,var(--red2) 45%,var(--red) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,420px);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px) clamp(110px,10vw,140px)}
+.hero h1{color:#fff}
+.hero .sub{font:400 clamp(20px,2.2vw,26px)/1.3 "Libre Baskerville",serif;font-style:italic;color:#ffe3a3;margin-top:10px}
+.hero p.t{margin-top:20px;font-size:19px;max-width:46ch;color:#fbe9ec}
+.hero .row{margin-top:28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.logo{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 24px 50px rgba(40,0,10,.45)}
+.play{position:relative;z-index:2;margin-top:-80px}
+.panel{background:var(--white);border-radius:10px;box-shadow:0 14px 40px rgba(77,57,40,.14);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+.panel>div{padding:clamp(22px,3vw,36px)}
+.panel .r{background:var(--sand);border-left:1px solid var(--line)}
+.ip{display:flex;flex-wrap:wrap;margin-top:16px;border:2px solid var(--brown);border-radius:5px;overflow:hidden;width:fit-content;max-width:100%}
+.ip span{padding:11px 18px;font:800 19px "Nunito Sans",sans-serif;background:#fff;overflow-wrap:anywhere}
+.ip button{border:0;background:var(--brown);color:#fff;font:800 16px "Nunito Sans",sans-serif;padding:11px 20px;min-height:48px;cursor:pointer}
+.ip button:hover{background:var(--red2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px;color:var(--muted)}
+.meta b{color:var(--brown)}
+.mini{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.mini li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.mini i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+.card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(77,57,40,.07);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;text-decoration:none;color:var(--brown)}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 16px 34px rgba(77,57,40,.14);color:var(--brown)}
+.card .img{aspect-ratio:16/9;display:grid;place-items:center;color:#fff}
+.card .img svg{width:56px;height:56px}
+.c1{background:linear-gradient(135deg,#9b0f2c,#b71234)}.c2{background:linear-gradient(135deg,#5b4330,#7a5c40)}.c3{background:linear-gradient(135deg,#2f5d46,#3f7a5b)}
+.card .b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .more{margin-top:auto;padding-top:8px;font-weight:800;color:var(--red)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:30px}
+.info div{border-top:3px solid var(--red);padding-top:16px}
+.info p{margin-top:8px;color:var(--muted)}
+.info a{display:inline-block;margin-top:10px;font-weight:800}
+.factband{background:var(--red2);color:#fff}
+.factband .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,44px);align-items:center;padding-block:clamp(36px,5vw,56px)}
+.factband .y{font:700 clamp(40px,5vw,64px)/1 "Libre Baskerville",serif;color:#ffe3a3}
+.factband p{font-size:20px}
+.factband .k{font-weight:800;color:#ffd0d8;font-size:15px;display:block;margin-bottom:4px}
+.phead{background:var(--sand);border-bottom:1px solid var(--line)}
+.phead .wrap{padding-block:clamp(32px,4vw,56px)}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.phead h1{color:var(--red2)}
+.ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rank{background:var(--white);border-radius:10px;padding:20px 22px;box-shadow:0 1px 0 var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.rank img{image-rendering:pixelated;height:30px;width:auto}
+.rank b{font:700 19px "Libre Baskerville",serif;color:var(--red2);display:block}
+.rank span{color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:48px}
+.tab{background:rgba(24,22,26,.92);padding:18px;font:15px/2 ui-monospace,Menlo,monospace;color:#fff;border-radius:6px}
+.tab .r{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tab .r img{image-rendering:pixelated;height:18px}
+.tab .p{margin-left:auto;color:#f2c14e}
+.tab .t{text-align:center;color:#f2c14e;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{background:var(--white);border-radius:10px;padding:24px;box-shadow:0 1px 0 var(--line)}
+.step i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font:700 20px "Libre Baskerville",serif;margin-bottom:12px}
+.step p{margin-top:8px;color:var(--muted)}
+code{font:800 16px "Nunito Sans",sans-serif;background:var(--sand);border:1px solid var(--line);border-radius:4px;padding:1px 8px;overflow-wrap:anywhere}
+.faq{margin-top:26px;background:var(--white);border-radius:10px;box-shadow:0 1px 0 var(--line);padding:6px 24px;max-width:860px}
+details{border-bottom:1px solid var(--sand)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:16px 0;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:16px;color:var(--muted)}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;counter-reset:r}
+.rules li{counter-increment:r;background:var(--white);border-radius:10px;padding:20px 22px;box-shadow:0 1px 0 var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.rules li::before{content:counter(r);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:700 18px/40px "Libre Baskerville",serif;text-align:center}
+.rules b{display:block;font:700 18px "Libre Baskerville",serif;color:var(--red2)}
+.rules span{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fact{background:var(--white);border-radius:10px;padding:22px;box-shadow:0 1px 0 var(--line)}
+.fact b{display:block;font:700 26px "Libre Baskerville",serif;color:var(--red)}
+.fact p{margin-top:6px;color:var(--muted)}
+.help{background:var(--sand)}
+.help .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:36px}
+.help h2{font-size:28px}
+footer{background:var(--brown);color:#eadfcd;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px;padding-block:48px 28px}
+footer h3{color:#fff;font-size:17px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#eadfcd;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.15)}
+.legal .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:18px;grid-template-columns:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--brown);color:#fff;padding:12px 22px;border-radius:5px;font-weight:800;z-index:50;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.cards,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0}.menu.open{display:flex}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo{max-width:320px}.panel,.split,.info,.steps,.ranks,.rules{grid-template-columns:minmax(0,1fr)}.panel .r{border-left:0;border-top:1px solid var(--line)}.factband .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cards,.facts,footer .wrap{grid-template-columns:minmax(0,1fr)}.rank{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>play.fantasiamc.nl · Java 1.21.4</span><a href="https://discord.fantasiamc.nl">Discord</a><a href="#meedoen">Hulp bij joinen</a></div></div>
+<header><div class="wrap">
+<a class="brand" href="#home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="60" fill="#6b1023"/><rect x="28" y="28" width="456" height="456" rx="40" fill="none" stroke="#f2c14e" stroke-width="14"/><text x="262" y="324" text-anchor="middle" font-family="Berkshire Swash,Georgia,serif" font-size="200" fill="#7a4a12">FMC</text><text x="256" y="318" text-anchor="middle" font-family="Berkshire Swash,Georgia,serif" font-size="200" fill="#f2c14e">FMC</text></svg>FantasiaMC</a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav class="menu" id="menu" aria-label="Hoofdmenu"><a href="#home">Home</a><a href="#rangen">Rangen</a><a href="#meedoen">Meedoen</a><a href="#regels">Regels</a><a href="#feitjes">Wist je dat</a><button class="btn copyip" type="button" style="margin-left:8px">Speel nu</button></nav>
+</div></header>
+
+<main>
+<section class="page" id="p-home" data-title="Home">
+<div class="hero"><div class="wrap">
+<div>
+<h1>FantasiaMC</h1>
+<p class="sub">De Efteling in Minecraft</p>
+<p class="t">Op FantasiaMC bouwen we de Efteling na in Minecraft. Het park is nog in aanbouw, maar je kunt al rondlopen.</p>
+<div class="row"><button class="btn light copyip" type="button">Kopieer serveradres</button><a class="btn ghost" style="color:#fff;border-color:#fff" href="#meedoen">Zo doe je mee</a></div>
+</div>
+<svg class="logo" viewBox="0 0 512 512" role="img" aria-label="Logo van FantasiaMC">
+<defs><radialGradient id="lg" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#a3283f"/><stop offset="1" stop-color="#6b1023"/></radialGradient><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="512" height="512" fill="url(#lg)"/>
+<rect x="19.5" y="19.5" width="473" height="473" fill="none" stroke="#f2c14e" stroke-width="3"/><rect x="28" y="28" width="456" height="456" fill="none" stroke="#f2c14e" stroke-width="2"/>
+<g fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"><path d="M44 92C44 60 60 44 92 44"/><path d="M58 70c8-4 14 0 12 8"/><path d="M420 44C452 44 468 60 468 92"/><path d="M454 70c-8-4-14 0-12 8"/><path d="M44 420C44 452 60 468 92 468"/><path d="M58 442c8 4 14 0 12-8"/><path d="M468 420C468 452 452 468 420 468"/><path d="M454 442c-8 4-14 0-12-8"/><path d="M118 372C190 410 300 414 392 354" stroke-width="4" opacity=".9"/></g>
+<g fill="#f2c14e"><path d="M392 354l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="M108 120l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M404 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M256 76l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M76 300l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="M436 270l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><circle cx="340" cy="398" r="3"/><circle cx="300" cy="410" r="2.5"/><circle cx="160" cy="98" r="2.5"/><circle cx="360" cy="92" r="3"/><circle cx="140" cy="400" r="2.5"/></g>
+<g font-family="Berkshire Swash,Georgia,serif" font-size="176" text-anchor="middle" letter-spacing="-2"><text x="256" y="300" fill="#ffd678" opacity=".45" filter="url(#gl)">FMC</text><text x="260" y="304" fill="#7a4a12">FMC</text><text x="256" y="300" fill="#f2c14e">FMC</text></g>
+</svg>
+</div></div>
+
+<div class="wrap play"><div class="panel">
+<div><h2>Speel mee</h2><p style="margin-top:6px;color:var(--muted)">Voeg dit adres toe in Minecraft onder Multiplayer.</p>
+<div class="ip"><span>play.fantasiamc.nl</span><button class="copyip" type="button">Kopieer</button></div>
+<div class="meta"><span><b>Versie</b> Java 1.21.4</span><span><b>Resource pack</b> verplicht</span></div></div>
+<div class="r"><h3>In drie stappen</h3><ol class="mini"><li><i>1</i><span>Open Minecraft Java 1.21.4 en kies Multiplayer.</span></li><li><i>2</i><span>Voeg <b>play.fantasiamc.nl</b> toe als server.</span></li><li><i>3</i><span>Kies Ja bij de vraag om het resource pack.</span></li></ol></div>
+</div></div>
+
+<div class="wrap sec">
+<h2>Ontdek FantasiaMC</h2>
+<div class="cards">
+<a class="card" href="#rangen"><div class="img c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18l-1-9 5 4 3-7 3 7 5-4-1 9"/></svg></div><div class="b"><h3>Rangen</h3><p>Van bezoeker tot directeur: zo zie je wie wie is in het park.</p><span class="more">Bekijk de rangen →</span></div></a>
+<a class="card" href="#regels"><div class="img c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div><div class="b"><h3>Regels</h3><p>De afspraken die iedereen in het park houdt.</p><span class="more">Lees de regels →</span></div></a>
+<a class="card" href="#feitjes"><div class="img c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h5"/></svg></div><div class="b"><h3>Wist je dat</h3><p>Feitjes over de Efteling, ook te zien in de chat op de server.</p><span class="more">Lees de feitjes →</span></div></a>
+</div>
+</div>
+
+<div class="factband"><div class="wrap"><span class="y" id="hfY"></span><p><span class="k">Wist je dat?</span><span id="hfT"></span></p><a class="btn light" href="#feitjes">Meer feitjes</a></div></div>
+
+<div class="wrap sec">
+<h2>Praktische informatie</h2>
+<div class="info">
+<div><h3>Serveradres</h3><p>play.fantasiamc.nl. Toevoegen doe je in Minecraft onder Multiplayer, Server toevoegen.</p><a href="#meedoen">Uitleg joinen</a></div>
+<div><h3>Versie en pack</h3><p>Speel op Java Edition 1.21.4 en zet het resource pack aan, anders zie je de modellen en badges niet.</p><a href="#meedoen">Veelgestelde vragen</a></div>
+<div><h3>Hulp nodig?</h3><p>Stel je vraag op Discord, daar helpt het team je verder.</p><a href="https://discord.fantasiamc.nl">Naar Discord</a></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="p-rangen" data-title="Rangen">
+<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Rangen</div><h1>Rangen</h1><p class="lead">Je rang staat voor je naam in de tablijst en in de chat.</p></div></div>
+<div class="wrap sec">
+<div class="ranks" id="ranks"></div>
+<div class="split">
+<div class="tab" aria-label="Voorbeeld van de tablijst"><div class="t">✦ FANTASIAMC ✦</div><div id="tabrows"></div></div>
+<div><h2>In het spel</h2><p class="lead">Zo ziet de tablijst eruit. Zie je een vierkantje in plaats van een badge? Dan is het resource pack niet geladen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="p-meedoen" data-title="Meedoen">
+<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Meedoen</div><h1>Meedoen</h1><p class="lead">Je hebt Minecraft Java Edition nodig.</p></div></div>
+<div class="wrap sec">
+<div class="steps">
+<div class="step"><i>1</i><h3>Open Minecraft</h3><p>Start Java Edition op versie 1.21.4 en kies Multiplayer.</p></div>
+<div class="step"><i>2</i><h3>Voeg de server toe</h3><p>Vul als adres in: <code>play.fantasiamc.nl</code></p><button class="btn copyip" type="button" style="margin-top:14px">Kopieer adres</button></div>
+<div class="step"><i>3</i><h3>Zet de pack aan</h3><p>Kies Ja als de server vraagt om het resource pack te downloaden.</p></div>
+</div>
+<h2 style="margin-top:60px">Veelgestelde vragen</h2>
+<div class="faq" id="faq"></div>
+</div>
+</section>
+
+<section class="page" id="p-regels" data-title="Regels">
+<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Regels</div><h1>Regels</h1><p class="lead">Houd je hieraan, dan blijft het voor iedereen leuk.</p></div></div>
+<div class="wrap sec"><ol class="rules" id="rules"></ol></div>
+</section>
+
+<section class="page" id="p-feitjes" data-title="Wist je dat">
+<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Wist je dat</div><h1>Wist je dat</h1><p class="lead">Feitjes over de Efteling. Je ziet ze ook in de chat op de server.</p></div></div>
+<div class="wrap sec"><div class="facts" id="facts"></div></div>
+</section>
+</main>
+
+<div class="help"><div class="wrap"><div><h2>Vragen?</h2><p style="margin-top:6px;color:var(--muted)">Het team helpt je op Discord.</p></div><a class="btn" href="https://discord.fantasiamc.nl">Naar Discord</a></div></div>
+<footer>
+<div class="wrap">
+<div><h3>FantasiaMC</h3><p>De Efteling in Minecraft.<br>play.fantasiamc.nl</p></div>
+<div><h3>Het park</h3><ul><li><a href="#rangen">Rangen</a></li><li><a href="#regels">Regels</a></li><li><a href="#feitjes">Wist je dat</a></li></ul></div>
+<div><h3>Spelen</h3><ul><li><a href="#meedoen">Meedoen</a></li><li><a href="#meedoen">Veelgestelde vragen</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="https://discord.fantasiamc.nl">Discord</a></li><li><a href="https://www.fantasiamc.nl">www.fantasiamc.nl</a></li></ul></div>
+</div>
+<div class="legal"><div class="wrap"><span>© 2026 FantasiaMC</span><span>Fanproject. Niet verbonden aan de Efteling, Mojang of Microsoft.</span></div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const B={directeur:'iVBORw0KGgoAAAANSUhEUgAAACkAAAAJCAYAAACvzAXAAAABEElEQVR4Xs1UMQtBURi9V0pZJPUWpcwWymiwG5R6m43/4RfwC9hsJoPdYFR+gZSyWPQWJYnOp1Pfu+89z/hOce+55zvnfr4Ha4wx62rnjTWL6F921s68ZmYbJPJ6euNVTejcP8tKzrM0XXuQkeTXeazT9byfyLmPeNjbR5rB2fZ+lVKtk1NHU7iAnJe5fs2Zm5QPRJokaCK6RU+2y01bLqcODo06zjWP88fphJsPhB73P8AUEGT8bzU4wCbTkFbv5sskg9fT8MVJTQdH2fM7haZQo6EnSR0+7OHTmQD90HWefOAYIJ8ZdlJphH7dh8dNLK1CWVZynoFD0yvhejT/laf9bj5g8TYq1TP7N7QITvYD2/DO1PvhGFEAAAAASUVORK5CYII=',team:'iVBORw0KGgoAAAANSUhEUgAAABcAAAAJCAYAAADZ9rdLAAAAu0lEQVR4XmNkYGBg+O/o+R9EUxMw7t/OyHjRxJrqBsMAE7Jr9U4fgWMQQOfDxGAAJI+uHxmgGH7J1AYsVyyryLDwxVM4G8YHGQZSg2wojA2jYfpAAMVwZBAvIQ3m9j6+D2bD+OiGgCyGWYoOcBoOA8i+gPkKHYB8g+xiGGB5/esXhmIQgImDXA4Ce/XNsKqDqfUSEoXLw/SyoOtANgTE3vbuNUIJ1AKYGnQL0fmMIJ2TVDSpnhzz7lxnBADqPlgt7cK38wAAAABJRU5ErkJggg==',socialmedia:'iVBORw0KGgoAAAANSUhEUgAAADYAAAAJCAYAAAB5ad+lAAABLElEQVR4Xt2UvYrCQBSFZxYfws5usRN7lS20VRDshfUFLK20s3MfQAV7UdDWRsRe7BY7OyvB0ko5gSPHycS/Mh8kmZu595x7kxBrjDGz2v8F17hQGaet7RUnsRqKfLlvqbmoBgfRNdB9rqPy3VrFp6v63Pf186xHcDcYCv5KU1P5rpvlfn6L1UT3sQZR+QA6Uaiu5kKPmtRn7iueocFQBIGfVDk41IwN4qr7hPls4NFABM3zYSqz3cjr4Wo+8gx9ihzuU9DsO8DPbVjf1iv4PBOn8/FW21k1gnWnMDCbw9qcCsfg6SHmfcRcM19zXDTfB/yzyVzojdEDqD6/iChPzmPb+f7dXxEDATXDPTdmDvM1Ri5r3H3Fp8taojF7eOYJLE6/mVasfvnDbddeARgV4A7EulzWAAAAAElFTkSuQmCC',stagiair:'iVBORw0KGgoAAAANSUhEUgAAACUAAAAJCAYAAAC18OVOAAAA/UlEQVR4XmNkYGBg8N1Y8B9EDwaw2X8CI6NdX9SgcRAMsKCHzsHCpWAh+/5oOBvGBwGQPEgOBkhRD1OLbj6yeSDAhOwomIXK/kYMTw5chyuG8WHyMMNJVQ+zHGYeCIDYyI7FcBQsdGQcNMEYGcD4MANAjgYBEH134zmi1cMAzDyQXpC9MPMwHIUt2tAByGfYALKhyACXehiAhRRyIDD9/PidAYZBoQDCFg1BYEtA4jCAzIYBkDqQT2EAFoogMWzq8cnD7APpYzSvD0TJfa/PPwDbIWqoALcMJAbjw9joYjA9MP3IfJBeZH0wgC4Os4MRpEA72W7QFAtX5x5iBABGDL06bvYVAQAAAABJRU5ErkJggg==',vip:'iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAAgElEQVR4XmNkYGBg+H8n5j+IJgcwqixhZHyxwYtsA2CACdn2pKoDYC4yDWKj89EBiiHoYF6bA1gIRsPYMEOxuoQYADIA2VAQwOsSbADdABBgefHuB1xtW4kF2CYQDRKv6jkBDyOQGAggq4cBxgvznCiOHUaQaYuqjck2KK71LCMAfe80F1o6hGoAAAAASUVORK5CYII=',bezoeker:'iVBORw0KGgoAAAANSUhEUgAAACUAAAAJCAYAAAC18OVOAAAA50lEQVR4Xs2UOw6EMAxEk9XehZ6eI3AKqKHkDJScJUegp+cg1LsaS29looC2ZCQ0TDx2HPOJIYQwz/NH/ARM0xTjMAyPaQi8/XSWZTE5jqMxmrVc47nzK6Y8GHhNfrEpoWmasK7rzyjtC23bZnHYb0q+h3wC7OuV9hNe+XtEQxSRruvaLsE37Df7139Vj/xiUzqJxk0T0iTwGKSJ5/B+JnFVrxS3po7jCFxMou/708l1OnkEbYCWT/diIO39wE/yKk4fseu609e377vVqarKGM1arvHc+RVTHgzydWpEGdq2fcxvIaUUv6sW2bYO6qFmAAAAAElFTkSuQmCC'};
+const img=(k,a)=>'<img src="data:image/png;base64,'+B[k]+'" alt="'+a+'">';
+const ranks=[['directeur','Directeur','Eigenaar van de server.'],['team','Team','Bouwers en moderators.'],['socialmedia','Social Media','Maakt video\'s en posts over FantasiaMC.'],['stagiair','Stagiair','Nieuw in het team.'],['vip','VIP','Speciale rang.'],['bezoeker','Bezoeker','De rang waarmee iedereen begint.']];
+const tab=[['directeur','Donny','#f2c14e','28'],['team','Bouwer','#ff6b6b','11'],['vip','Speler','#ffe066','34'],['bezoeker','Bezoeker','#bdbdbd','26']];
+const faq=[['Welke versie heb ik nodig?','Minecraft Java Edition 1.21.4.'],['Moet het resource pack aan?','Ja. Zonder pack zie je de modellen en rang-badges niet.'],['Ik zie een vierkantje voor namen.','Het resource pack is niet geladen. Join opnieuw en kies Ja bij de vraag om de pack te downloaden.'],['Waar stel ik een vraag?','Op Discord, daar helpt het team je.']];
+const rules=[['Respect','Doe normaal tegen iedereen.'],['Niet slopen','Griefing levert een ban op.'],['Geen cheats','Geen hacked clients of oneerlijke mods.'],['Geen spam','Ook geen reclame voor andere servers.'],['Nette taal','Geen schelden, discriminatie of ongepaste namen en skins.'],['Luister naar het team','Bij twijfel beslist het team.']];
+const facts=[['1952','Op 31 mei 1952 ging de Efteling open, toen nog met alleen het Sprookjesbos.'],['Anton Pieck','Tekenaar Anton Pieck ontwierp de eerste sprookjes in het Sprookjesbos.'],['Papier hier!','Holle Bolle Gijs eet al tientallen jaren het papier van bezoekers op.'],['Kaatsheuvel','De Efteling ligt in Kaatsheuvel, in Noord-Brabant.'],['1981','Python opende en was toen de grootste stalen achtbaan van Europa.'],['1986','Fata Morgana opende.'],['1989','Pardoes de Tovernar werd de mascotte van het park.'],['1993','Droomvlucht opende.'],['2012','Aquanura en Symbolica openden in hetzelfde jaar.'],['2015','Baron 1898 opende, met een loodrechte val een mijnschacht in.'],['2024','Danse Macabre opende als opvolger van het Spookslot.']];
+const $=id=>document.getElementById(id);
+$('ranks').innerHTML=ranks.map(([k,n,d])=>'<div class="rank">'+img(k,n+'-badge')+'<div><b>'+n+'</b><span>'+d+'</span></div></div>').join('');
+$('tabrows').innerHTML=tab.map(([k,n,c,p])=>'<div class="r">'+img(k,k)+'<span style="color:'+c+'">'+n+'</span><span class="p">'+p+'ms</span></div>').join('');
+$('faq').innerHTML=faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
+$('rules').innerHTML=rules.map(([t,d])=>'<li><div><b>'+t+'</b><span>'+d+'</span></div></li>').join('');
+$('facts').innerHTML=facts.map(([t,d])=>'<div class="fact"><b>'+t+'</b><p>'+d+'</p></div>').join('');
+const f=facts[Math.floor(Math.random()*facts.length)];$('hfY').textContent=f[0];$('hfT').textContent=f[1];
+const pages=['home','rangen','meedoen','regels','feitjes'],menu=$('menu'),burger=$('burger');
+const route=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='home';for(const p of pages)$('p-'+p).classList.toggle('on',p===h);for(const a of menu.querySelectorAll('a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}document.title=h==='home'?'FantasiaMC website':$('p-'+h).dataset.title+' · FantasiaMC';menu.classList.remove('open');burger.setAttribute('aria-expanded','false');window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false')});
+const toast=$('toast');let tt;const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
+for(const b of document.querySelectorAll('.copyip'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('play.fantasiamc.nl');show('Serveradres gekopieerd')}catch(e){show('Kopiëren lukte niet. Het adres is play.fantasiamc.nl')}});
+}
+</script>
+</body>
+</html>
